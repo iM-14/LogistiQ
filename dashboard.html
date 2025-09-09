@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogistiQ - لوحة التحكم</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>LogistiQ</h2>
+            <p>متجر الأزياء الحديثة</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="overview">
+                <span class="icon">📊</span> نظرة عامة
+            </a>
+            <a href="#" class="nav-item" data-section="inventory">
+                <span class="icon">📦</span> المخزون
+            </a>
+            <a href="#" class="nav-item" data-section="orders">
+                <span class="icon">🛒</span> الطلبات
+            </a>
+            <a href="#" class="nav-item" data-section="shipping">
+                <span class="icon">🚚</span> شركات التوصيل
+            </a>
+            <a href="#" class="nav-item" data-section="analytics">
+                <span class="icon">📈</span> التحليلات
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="search-bar">
+                <input type="text" placeholder="البحث في المنتجات...">
+            </div>
+            <div class="top-actions">
+                <button class="notification-btn">
+                    <span class="icon">🔔</span>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-info">
+                    <span>مرحباً، محمد</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <h2 class="section-header">نظرة عامة</h2>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #22C55E20; color: #22C55E;">💰</div>
+                        <div class="stat-info">
+                            <h3>إجمالي المبيعات</h3>
+                            <p class="stat-number">45,320 ريال</p>
+                            <span class="stat-change positive">+12% من الشهر الماضي</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #3B82F620; color: #3B82F6;">📦</div>
+                        <div class="stat-info">
+                            <h3>الطلبات النشطة</h3>
+                            <p class="stat-number">28</p>
+                            <span class="stat-change">قيد المعالجة</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #F59E0B20; color: #F59E0B;">📊</div>
+                        <div class="stat-info">
+                            <h3>المنتجات المتاحة</h3>
+                            <p class="stat-number">156</p>
+                            <span class="stat-change negative">5 منتجات تحتاج إعادة طلب</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #8B5CF620; color: #8B5CF6;">🚚</div>
+                        <div class="stat-info">
+                            <h3>معدل التسليم</h3>
+                            <p class="stat-number">94%</p>
+                            <span class="stat-change positive">في الوقت المحدد</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <h3>المبيعات الشهرية</h3>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>أكثر المنتجات مبيعاً</h3>
+                        <canvas id="topProductsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Alerts Section -->
+                <div class="alerts-section">
+                    <h3>التنبيهات الهامة</h3>
+                    <div class="alert alert-warning">
+                        <span class="alert-icon">⚠️</span>
+                        <div class="alert-content">
+                            <strong>تنبيه مخزون:</strong> منتج "قميص أزرق - مقاس L" وصل إلى الحد الأدنى (5 قطع فقط)
+                        </div>
+                        <button class="alert-action">إعادة طلب</button>
+                    </div>
+                    <div class="alert alert-success">
+                        <span class="alert-icon">✅</span>
+                        <div class="alert-content">
+                            <strong>طلب مكتمل:</strong> تم تسليم 15 طلب بنجاح اليوم
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory Section -->
+            <section id="inventory" class="content-section">
+                <h2 class="section-header">إدارة المخزون</h2>
+                
+                <div class="inventory-actions">
+                    <button class="btn btn-primary" onclick="showAddProductModal()">
+                        <span>➕</span> إضافة منتج جديد
+                    </button>
+                    <button class="btn btn-secondary" onclick="applyDiscount()">
+                        <span>🏷️</span> تطبيق خصم
+                    </button>
+                </div>
+
+                <div class="inventory-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>الفئة</th>
+                                <th>الكمية المتاحة</th>
+                                <th>السعر</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <!-- سيتم ملؤها بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="content-section">
+                <h2 class="section-header">الطلبات</h2>
+                
+                <div class="orders-filters">
+                    <button class="filter-btn active">الكل</button>
+                    <button class="filter-btn">قيد المعالجة</button>
+                    <button class="filter-btn">تم الشحن</button>
+                    <button class="filter-btn">تم التسليم</button>
+                </div>
+
+                <div class="orders-list" id="ordersList">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+            </section>
+
+            <!-- Shipping Section -->
+            <section id="shipping" class="content-section">
+                <h2 class="section-header">شركات التوصيل</h2>
+                
+                <div class="shipping-companies" id="shippingCompanies">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+
+                <div class="shipping-simulator">
+                    <h3>محاكاة الشحن</h3>
+                    <div class="simulator-form">
+                        <select id="productSelect">
+                            <option>اختر المنتج</option>
+                        </select>
+                        <select id="citySelect">
+                            <option>اختر المدينة</option>
+                            <option>الرياض</option>
+                            <option>جدة</option>
+                            <option>الدمام</option>
+                        </select>
+                        <button onclick="simulateShipping()" class="btn btn-primary">محاكاة</button>
+                    </div>
+                    <div id="simulationResults"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>تفاصيل المنتج</h2>
+            <div id="productDetails"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
